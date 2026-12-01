@@ -7,22 +7,18 @@ is needed.
 ## Structure
 
 ```text
-_posts/         Published articles in English and Chinese
+_posts/         Published articles
 _drafts/        Unpublished article template
 _layouts/       Shared page shell, homepage, and post layout
 assets/         main.css and any article images
 _config.yml     Site settings and post defaults
-index.md        English homepage at /
-index-zh.md     Chinese homepage at /cn/
-_data/          English and Chinese interface copy
+index.md        Homepage at /
 404.html        Not-found page
 ```
 
-Pages live at the root; their `permalink` controls the public URL. Each homepage combines the biography and its language’s article list. The
-EN/CN switch changes the full interface and links to the matching translation
-when reading a post (or to the selected homepage if none exists). Language
-selection lives in the URL, so links are shareable and work without JavaScript.
-The former standalone About and Articles pages have been removed.
+Pages live at the root; their `permalink` controls the public URL. The homepage
+combines the biography and the article list. The former standalone About and
+Articles pages and the Chinese translation have been removed.
 
 ## Publish an article
 
@@ -40,10 +36,9 @@ Your opening paragraph becomes the article preview.
 Write the rest in Markdown.
 ```
 
-The layout, author, and English language default come from `_config.yml`.
-For Chinese articles add `lang: zh-CN`. Give translations the same
-`translation_key` to link them. Add images under `assets/images/` and reference
-them with `![Description](/assets/images/example.png)`. Publish diagrams as static
+The layout and author defaults come from `_config.yml`. Add images under
+`assets/images/` and reference them with
+`![Description](/assets/images/example.png)`. Publish diagrams as static
 SVG images so they remain readable without JavaScript. Exclude working article
 sources at the repository root from the site in `_config.yml`.
 
@@ -56,11 +51,11 @@ appear only after a build on or after their publication date.
 - Edit `_config.yml` for the title, description, author, and GitHub username.
 - Edit `assets/main.css` for colors, typography, spacing, and responsive styles.
 - Edit `_layouts/default.html` for the shared navigation and footer.
-- Edit `_data/translations.yml` for the English and Chinese biography and interface copy.
+- Edit `_layouts/home.html` for the biography and interface copy.
 
 SEO metadata and RSS are supplied by `jekyll-seo-tag` and `jekyll-feed`.
-The English and Chinese articles imported from Techlab preserve their content,
-publication dates, original `.html` URLs, and `source_url` metadata.
+The articles imported from Techlab preserve their content, publication dates,
+original `.html` URLs, and `source_url` metadata.
 
 ## Preview and deploy
 

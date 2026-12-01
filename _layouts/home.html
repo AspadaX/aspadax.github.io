@@ -1,27 +1,24 @@
 ---
 layout: default
 ---
-{% assign language = page.lang | default: site.lang %}
-{% assign t = site.data.translations[language] %}
-{% assign posts = site.posts | where: 'lang', language %}
 <div class="home">
   <header id="about" class="home-header">
-    <p>{{ t.intro }}</p>
+    <p>I'm Xinyu, a software engineer interested in AI and open-source software.</p>
   </header>
   {{ content }}
   <section id="articles" class="article-section" aria-labelledby="articles-heading">
-    <h1 id="articles-heading">{{ t.articles }}</h1>
+    <h1 id="articles-heading">Articles</h1>
     <ul class="post-list">
-      {% for post in posts %}
+      {% for post in site.posts %}
       <li>
-        <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{% if language == 'zh-CN' %}{{ post.date | date: '%Y年%-m月%-d日' }}{% else %}{{ post.date | date: '%b %-d, %Y' }}{% endif %}</time>
+        <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
         <div class="post-summary">
           <h2><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
           {% if site.show_excerpts %}<p class="post-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 200 | escape }}</p>{% endif %}
         </div>
       </li>
       {% else %}
-      <li><p>{{ t.empty }}</p></li>
+      <li><p>No articles yet.</p></li>
       {% endfor %}
     </ul>
   </section>

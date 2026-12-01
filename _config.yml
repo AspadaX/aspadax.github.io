@@ -3,7 +3,6 @@ description: Notes on software, AI, and things I learn.
 author: Xinyu Bao
 url: "https://aspadax.github.io"
 baseurl: ""
-lang: en
 timezone: Asia/Shanghai
 
 github_username: AspadaX
@@ -22,7 +21,6 @@ defaults:
     values:
       layout: post
       author: Xinyu Bao
-      lang: en
 
 exclude:
   - README.md

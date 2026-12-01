@@ -1,9 +1,7 @@
 ---
 title: "Everything Is a Block: Simplifying a Note-Taking Data Model"
 date: "2026-09-10 00:00:00 +0800"
-lang: en
 permalink: /articles/posts/opennote-block-design.html
-translation_key: opennote-block-design
 description: "How a shared Block model and parent relationships replaced OpenNote's fixed collection–notebook–note hierarchy."
 ---
 

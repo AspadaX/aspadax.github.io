@@ -1,10 +1,8 @@
 ---
 title: "Develop an AI-Based CLI Tool in Rust"
 date: "2025-07-29 00:00:00 +0800"
-lang: "en"
 tags: ["Rust", "CLI", "Programming", "AI", "Learning"]
 permalink: "/articles/posts/develop-ai-tool-in-rust.html"
-translation_key: "develop-ai-tool-in-rust"
 source_url: "https://techlab.fun/articles/posts/develop-ai-tool-in-rust.html"
 ---
 

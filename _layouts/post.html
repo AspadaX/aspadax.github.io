@@ -1,20 +1,16 @@
 ---
 layout: default
 ---
-{% assign language = page.lang | default: site.lang %}
-{% assign t = site.data.translations[language] %}
-{% assign home_url = '/' %}
-{% if language == 'zh-CN' %}{% assign home_url = '/cn/' %}{% endif %}
-<article class="post h-entry reading-width" itemscope itemtype="http://schema.org/BlogPosting" lang="{{ page.lang | default: site.lang }}">
+<article class="post h-entry reading-width" itemscope itemtype="http://schema.org/BlogPosting">
   <header class="post-header">
-    <a class="back-link" href="{{ home_url | relative_url }}#articles">{{ t.back }}</a>
+    <a class="back-link" href="{{ '/' | relative_url }}#articles">Back to all articles</a>
     <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
     <p class="post-meta">
-      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{% if language == 'zh-CN' %}{{ page.date | date: '%Y年%-m月%-d日' }}{% else %}{{ page.date | date: '%b %-d, %Y' }}{% endif %}</time>
+      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%b %-d, %Y' }}</time>
       {% if page.author %} · <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author | escape }}</span></span>{% endif %}
     </p>
   </header>
   <div class="post-content e-content" itemprop="articleBody">{{ content }}</div>
-  <footer class="post-end"><a href="{{ home_url | relative_url }}#articles">{{ t.back }}</a></footer>
+  <footer class="post-end"><a href="{{ '/' | relative_url }}#articles">Back to all articles</a></footer>
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>
