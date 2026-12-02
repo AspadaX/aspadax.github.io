@@ -37,11 +37,11 @@ Along the way I also learned something about my own note-taking. I don't care mu
 
 ### The counterexample I built by accident
 
-In May 2026 OpenNote got only 19 commits, the fewest of any month. That's because I was building something else: [**tiny-llm**](https://github.com/AspadaX/tiny-llm), a minimal inference engine for the MiniCPM model.
+In May 2026 OpenNote got only 19 commits, the fewest of any month. A month later, in June, I started something else: [**tiny-llm**](https://github.com/AspadaX/tiny-llm), a minimal inference engine for the MiniCPM model.
 
 It was small, it had a clear scope, and it solved one specific problem. Today it has 43 stars, nearly twice as many as OpenNote, and [OpenBMB recognized it on X](https://x.com/OpenBMB/status/2082088689723732459).
 
-I couldn't have asked for a clearer comparison. One month on a small, concrete problem got more traction than a year on a big, vague one.
+I couldn't have asked for a clearer comparison. A few weeks on a small, concrete problem got more traction than a year on a big, vague one.
 
 ## What I'd do instead
 
