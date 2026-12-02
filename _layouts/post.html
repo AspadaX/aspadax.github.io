@@ -14,3 +14,4 @@ layout: default
   <footer class="post-end"><a href="{{ '/' | relative_url }}#articles">Back to all articles</a></footer>
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>
+{% if page.mermaid %}{% include mermaid.html %}{% endif %}

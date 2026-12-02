@@ -1,8 +1,8 @@
 # aspadax.github.io
 
 Personal Jekyll blog at <https://aspadax.github.io>. A minimal dark design with a short biography, a compact article list,
-local layouts, system fonts, and one plain CSS file. No theme or JavaScript
-is needed.
+local layouts, system fonts, and one plain CSS file. No theme is needed, and
+JavaScript loads only on posts that opt in to Mermaid diagrams.
 
 ## Structure
 
@@ -10,7 +10,9 @@ is needed.
 _posts/         Published articles
 _drafts/        Unpublished article template
 _layouts/       Shared page shell, homepage, and post layout
-assets/         main.css and any article images
+_includes/      Opt-in Mermaid loader
+assets/         main.css
+.opencode/      Agent skill for writing articles (write-article)
 _config.yml     Site settings and post defaults
 index.md        Homepage at /
 404.html        Not-found page
@@ -36,11 +38,23 @@ Your opening paragraph becomes the article preview.
 Write the rest in Markdown.
 ```
 
-The layout and author defaults come from `_config.yml`. Add images under
-`assets/images/` and reference them with
-`![Description](/assets/images/example.png)`. Publish diagrams as static
-SVG images so they remain readable without JavaScript. Exclude working article
+The layout and author defaults come from `_config.yml`. Exclude working article
 sources at the repository root from the site in `_config.yml`.
+
+## Diagrams and charts
+
+Posts keep graphs in the Markdown itself rather than as image files:
+
+- **Diagrams:** add `mermaid: true` to the front matter and write a
+  ` ```mermaid ` fenced block. `_includes/mermaid.html` loads Mermaid from
+  jsDelivr on those posts only and themes it to match the site. Without
+  JavaScript, the source shows as a code block.
+- **Charts:** paste an inline `<svg>` inside a `<figure>` with a `<figcaption>`,
+  using `currentColor` so it follows the theme.
+- **Screenshots:** hotlink them from the project's own repository.
+
+`.opencode/skills/write-article/SKILL.md` has the full conventions and
+copy-paste chart templates.
 
 Start a draft in `_drafts/`, then move it into `_posts/` with a dated filename to
 publish. Draft source remains public in this repository. Future-dated posts
