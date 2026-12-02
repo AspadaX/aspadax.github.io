@@ -10,7 +10,7 @@ I made the first commit to OpenNote on December 21, 2025. Eleven months, 664 com
 It isn't dying from a lack of users, though 25 stars is hardly a crowd. I'm stopping because I found out I don't really need it. That's a harder thing to admit than "nobody came," and it's also more useful to write about.
 
 <div align="center">
-  <img src="{{ '/assets/images/opennote-demo.png' | relative_url }}" alt="OpenNote screenshot" width="500"/>
+  <img src="https://github.com/opennote-org/opennote/raw/main/assets/demo.png" alt="OpenNote screenshot showing keyword and semantic search side by side" width="500"/>
 </div>
 
 ## What OpenNote was
