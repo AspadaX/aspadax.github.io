@@ -3,6 +3,7 @@ title: "Sunsetting OpenNote: A Year of Building a Note App I Didn't Need"
 date: "2026-12-01 00:00:00 +0800"
 permalink: "/articles/posts/sunset-opennote.html"
 description: "Why I'm sunsetting OpenNote after a year, and what building a note app taught me about scope, reuse, and choosing the right problem."
+mermaid: true
 ---
 
 I made the first commit to OpenNote on December 21, 2025. Eleven months, 664 commits, 10 releases and about 76,000 lines of Rust later, I'm sunsetting it.
@@ -43,6 +44,27 @@ It was small, it had a clear scope, and it solved one specific problem. Today it
 
 I couldn't have asked for a clearer comparison. A few weeks on a small, concrete problem got more traction than a year on a big, vague one.
 
+<figure>
+<svg viewBox="0 0 640 196" role="img" aria-labelledby="compare-title" fill="currentColor" font-size="14">
+<title id="compare-title">OpenNote and tiny-llm compared by commits and GitHub stars</title>
+<text x="150" y="22" font-weight="600">Commits</text>
+<text x="140" y="48" text-anchor="end">OpenNote</text>
+<rect x="150" y="34" width="380" height="20" fill-opacity=".4"/>
+<text x="538" y="48" fill-opacity=".65">664</text>
+<text x="140" y="78" text-anchor="end">tiny-llm</text>
+<rect x="150" y="64" width="22.9" height="20"/>
+<text x="180.9" y="78" fill-opacity=".65">40</text>
+<text x="150" y="122" font-weight="600">GitHub stars</text>
+<text x="140" y="148" text-anchor="end">OpenNote</text>
+<rect x="150" y="134" width="220.9" height="20" fill-opacity=".4"/>
+<text x="378.9" y="148" fill-opacity=".65">25</text>
+<text x="140" y="178" text-anchor="end">tiny-llm</text>
+<rect x="150" y="164" width="380" height="20"/>
+<text x="538" y="178" fill-opacity=".65">43</text>
+</svg>
+<figcaption>Eleven months and 664 commits against seven weeks and 40 commits. The smaller project got almost twice the stars.</figcaption>
+</figure>
+
 ## What I'd do instead
 
 If I started again, I wouldn't build an app at all.
@@ -54,6 +76,54 @@ That's the main lesson for me: **a solution doesn't have to be big when it start
 ## How the project actually went
 
 I want to record the path honestly, because the detours are where most of the learning came from.
+
+<figure>
+<svg viewBox="0 0 640 246" role="img" aria-labelledby="commits-title" fill="currentColor" font-size="12">
+<title id="commits-title">OpenNote commits per month, December 2025 to November 2026</title>
+<path d="M40 200H620" fill="none" stroke="currentColor" stroke-opacity=".35"/>
+<rect x="49.7" y="169.5" width="29" height="30.5" fill-opacity=".45"/>
+<text x="64.2" y="163.5" text-anchor="middle" fill-opacity=".65">21</text>
+<text x="64.2" y="218" text-anchor="middle" fill-opacity=".65">Dec</text>
+<rect x="98" y="63.3" width="29" height="136.7" fill-opacity=".45"/>
+<text x="112.5" y="57.3" text-anchor="middle" fill-opacity=".65">94</text>
+<text x="112.5" y="218" text-anchor="middle" fill-opacity=".65">Jan</text>
+<rect x="146.3" y="106.9" width="29" height="93.1" fill-opacity=".45"/>
+<text x="160.8" y="100.9" text-anchor="middle" fill-opacity=".65">64</text>
+<text x="160.8" y="218" text-anchor="middle" fill-opacity=".65">Feb</text>
+<rect x="194.7" y="45.8" width="29" height="154.2" fill-opacity=".45"/>
+<text x="209.2" y="39.8" text-anchor="middle" fill-opacity=".65">106</text>
+<text x="209.2" y="218" text-anchor="middle" fill-opacity=".65">Mar</text>
+<rect x="243" y="131.6" width="29" height="68.4" fill-opacity=".45"/>
+<text x="257.5" y="125.6" text-anchor="middle" fill-opacity=".65">47</text>
+<text x="257.5" y="218" text-anchor="middle" fill-opacity=".65">Apr</text>
+<rect x="291.3" y="172.4" width="29" height="27.6"/>
+<text x="305.8" y="166.4" text-anchor="middle" fill-opacity=".65">19</text>
+<text x="305.8" y="218" text-anchor="middle" fill-opacity=".65">May</text>
+<rect x="339.7" y="56" width="29" height="144" fill-opacity=".45"/>
+<text x="354.2" y="50" text-anchor="middle" fill-opacity=".65">99</text>
+<text x="354.2" y="218" text-anchor="middle" fill-opacity=".65">Jun</text>
+<rect x="388" y="133.1" width="29" height="66.9" fill-opacity=".45"/>
+<text x="402.5" y="127.1" text-anchor="middle" fill-opacity=".65">46</text>
+<text x="402.5" y="218" text-anchor="middle" fill-opacity=".65">Jul</text>
+<rect x="436.3" y="138.9" width="29" height="61.1" fill-opacity=".45"/>
+<text x="450.8" y="132.9" text-anchor="middle" fill-opacity=".65">42</text>
+<text x="450.8" y="218" text-anchor="middle" fill-opacity=".65">Aug</text>
+<rect x="484.7" y="127.3" width="29" height="72.7" fill-opacity=".45"/>
+<text x="499.2" y="121.3" text-anchor="middle" fill-opacity=".65">50</text>
+<text x="499.2" y="218" text-anchor="middle" fill-opacity=".65">Sep</text>
+<rect x="533" y="152" width="29" height="48" fill-opacity=".45"/>
+<text x="547.5" y="146" text-anchor="middle" fill-opacity=".65">33</text>
+<text x="547.5" y="218" text-anchor="middle" fill-opacity=".65">Oct</text>
+<rect x="581.3" y="137.5" width="29" height="62.5" fill-opacity=".45"/>
+<text x="595.8" y="131.5" text-anchor="middle" fill-opacity=".65">43</text>
+<text x="595.8" y="218" text-anchor="middle" fill-opacity=".65">Nov</text>
+<text x="40" y="236" fill-opacity=".65">2025</text>
+<text x="88.3" y="236" fill-opacity=".65">2026</text>
+<path d="M368.7 18V200" fill="none" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity=".6"/>
+<text x="374.7" y="28">tiny-llm starts (Jun 24)</text>
+</svg>
+<figcaption>Commits per month. The peaks follow the Flutter build (January), the move to gpui (March) and the v0.2.0 desktop release (June). May was the low point, and tiny-llm started a month later.</figcaption>
+</figure>
 
 **Flutter first (Dec 2025 – Jan 2026).** I started with Flutter because one codebase could ship to mobile, desktop and web. The backend was Rust with actix, Qdrant as the vector store, and Docker Compose plus nginx for deployment. I hit a wall with Markdown: every Flutter Markdown editor I found either didn't render in real time or wasn't fast enough. So I wrote my own, refactored from a real-time renderer called bit-markdown ([bit_markdown_controller](https://github.com/AspadaX/bit_markdown_controller)). Building an editor in order to build a note app was a sign of things to come.
 
@@ -79,6 +149,18 @@ I dropped my own vector database because writing a real database takes far more 
 ### 1. Reuse first, and modify when you have to
 
 This is the number I'm proudest of: **about 71% of OpenNote's code came from upstream projects that I adopted and modified.** Roughly 54k of the 76k lines are an editor fork, a vendored embedding library, code derived from Zed, and a vendored MCP transport. My own code is about 22k lines.
+
+<figure>
+<svg viewBox="0 0 640 110" role="img" aria-labelledby="reuse-title" fill="currentColor" font-size="14">
+<title id="reuse-title">Share of OpenNote's 76,000 lines of Rust written by me vs adopted from upstream</title>
+<rect x="50" y="20" width="156.3" height="36"/>
+<rect x="206.3" y="20" width="383.7" height="36" fill-opacity=".4"/>
+<text x="50" y="78">My own code: ~22k lines (29%)</text>
+<text x="590" y="78" text-anchor="end" fill-opacity=".8">Adopted and modified: ~54k lines (71%)</text>
+<text x="590" y="98" text-anchor="end" fill-opacity=".65">editor fork, embedding library, Zed-derived code, MCP transport</text>
+</svg>
+<figcaption>About 71% of OpenNote's 76k lines came from upstream projects I adopted and changed.</figcaption>
+</figure>
 
 | Upstream | What I did |
 | --- | --- |
@@ -143,6 +225,17 @@ Modular design kept the project manageable for as long as it lasted. Pulling sha
 **An extension system.** Obsidian's developers planned theirs before writing any code. Licat: *"Retrofitting a plugin system is hard, so from the start Obsidian was built with a plugin API in mind. Our internal functionality all use that API which we eventually stabilized to expose."* ([source](https://robhaisfield.com/notes/building-community-in-obsidian-with-licat)) The trick isn't shipping a plugin store early. It's building your own features through the same API that extensions will use later.
 
 **One command layer.** Every action should be a named command, so that shortcuts, the command palette, MCP tools and extensions all go through the same path. In OpenNote, I redesigned the keymap at least three times and built MCP twice, because the UI and the agents each had their own way into the app.
+
+```mermaid
+flowchart LR
+  K["Keyboard shortcuts"] --> C["Command layer"]
+  P["Command palette"] --> C
+  M["MCP tools"] --> C
+  E["Extensions"] --> C
+  C --> A["App core"]
+```
+
+Every entry point goes through the same named commands, so a new feature is added once and shows up everywhere.
 
 **Versioned data, with a clear source of truth.** I went through four vector stores and a full data-model rewrite, and I only added config migrations after users already had config files. What saved me was deciding that SQLite was the source of truth and the vectors were rebuildable. Next time I'll start with that rule, and with version numbers on both the data and the config.
 
