@@ -1,6 +1,6 @@
 # aspadax.github.io
 
-Personal Jekyll blog at <https://aspadax.github.io>. A minimal dark design with a short biography, a compact article list,
+Personal Jekyll blog at <https://techlab.fun>. A minimal dark design with a short biography, a compact article list,
 local layouts, system fonts, and one plain CSS file. No theme is needed, and
 JavaScript loads only on posts that opt in to Mermaid diagrams.
 
