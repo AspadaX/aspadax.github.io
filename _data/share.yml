@@ -1,0 +1,10 @@
+# Share links under each post. {url} and {title} are replaced with the
+# URL-encoded absolute post URL and title.
+- name: X
+  url: "https://x.com/intent/tweet?text={title}&url={url}"
+- name: Reddit
+  url: "https://www.reddit.com/submit?url={url}&title={title}"
+- name: Hacker News
+  url: "https://news.ycombinator.com/submitlink?u={url}&t={title}"
+- name: LinkedIn
+  url: "https://www.linkedin.com/sharing/share-offsite/?url={url}"

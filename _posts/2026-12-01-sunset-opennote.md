@@ -3,6 +3,8 @@ title: "Sunsetting OpenNote: A Year of Building a Note App I Didn't Need"
 date: "2026-12-01 00:00:00 +0800"
 permalink: "/articles/posts/sunset-opennote.html"
 description: "Why I'm sunsetting OpenNote after a year, and what building a note app taught me about scope, reuse, and choosing the right problem."
+tags: ["Rust", "Open Source", "Retrospective"]
+image: "https://raw.githubusercontent.com/opennote-org/opennote/main/assets/demo.png"
 mermaid: true
 ---
 

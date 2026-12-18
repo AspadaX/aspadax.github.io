@@ -1,0 +1,25 @@
+---
+layout: default
+title: Tags
+permalink: /tags/
+description: Articles grouped by topic.
+---
+{%- assign topics = site.tags | sort %}
+<ul class="tag-list">
+  {%- for topic in topics %}
+  <li><a class="tag" href="#{{ topic[0] | slugify }}">{{ topic[0] | escape }} <span class="tag-count">{{ topic[1].size }}</span></a></li>
+  {%- endfor %}
+</ul>
+{%- for topic in topics %}
+<section class="tag-section" id="{{ topic[0] | slugify }}">
+  <h2>{{ topic[0] | escape }}</h2>
+  <ul class="post-list">
+    {%- for post in topic[1] %}
+    <li>
+      <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+      <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}

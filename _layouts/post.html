@@ -9,9 +9,15 @@ layout: default
       <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%b %-d, %Y' }}</time>
       {% if page.author %} · <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author | escape }}</span></span>{% endif %}
     </p>
+    {% include tags.html tags=page.tags %}
+    {% include translate.html %}
   </header>
   <div class="post-content e-content" itemprop="articleBody">{{ content }}</div>
-  <footer class="post-end"><a href="{{ '/' | relative_url }}#articles">Back to all articles</a></footer>
+  <footer class="post-end">
+    {% include share.html %}
+    <a class="back-link" href="{{ '/' | relative_url }}#articles">Back to all articles</a>
+  </footer>
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>
+<script src="{{ '/assets/post.js' | relative_url }}" defer></script>
 {% if page.mermaid %}{% include mermaid.html %}{% endif %}

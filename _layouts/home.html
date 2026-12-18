@@ -8,6 +8,16 @@ layout: default
   {{ content }}
   <section id="articles" class="article-section" aria-labelledby="articles-heading">
     <h1 id="articles-heading">Articles</h1>
+    {%- assign topics = site.tags | sort %}
+    {%- if topics.size > 0 %}
+    <nav class="topics" aria-label="Topics">
+      <ul class="tag-list">
+        {%- for topic in topics %}
+        <li><a class="tag" href="{{ '/tags/' | relative_url }}#{{ topic[0] | slugify }}">{{ topic[0] | escape }} <span class="tag-count">{{ topic[1].size }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    {%- endif %}
     <ul class="post-list">
       {% for post in site.posts %}
       <li>
@@ -15,6 +25,7 @@ layout: default
         <div class="post-summary">
           <h2><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
           {% if site.show_excerpts %}<p class="post-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 200 | escape }}</p>{% endif %}
+          {% include tags.html tags=post.tags %}
         </div>
       </li>
       {% else %}

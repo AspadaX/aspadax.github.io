@@ -1,7 +1,7 @@
 ---
 title: "Develop a Rust Macro for Automating Data Extraction"
 date: "2025-07-16 00:00:00 +0800"
-tags: ["Rust", "Macros", "Programming", "AI", "Learning"]
+tags: ["Rust", "Macros", "AI"]
 permalink: "/articles/posts/learning-rust-macros.html"
 source_url: "https://techlab.fun/articles/posts/learning-rust-macros.html"
 ---

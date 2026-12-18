@@ -73,6 +73,27 @@ th, td { padding: .75rem 1rem; border: 1px solid var(--line); text-align: left; 
 th { background: var(--soft); font-weight: 600; }
 hr { border: 0; border-top: 1px solid var(--line); margin-block: 2rem; }
 .post-end { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .8125rem; }
+.post-end .back-link { margin-bottom: 0; }
+.tag-list { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.post-content .tag-list { margin-bottom: 1rem; }
+.post-content .tag-list li + li { margin-top: 0; }
+.tag { display: inline-block; padding: .1rem .55rem; border: 1px solid var(--line); color: var(--muted); font-size: .75rem; line-height: 1.6; text-decoration: none; }
+.tag:hover { border-color: var(--muted); color: var(--ink); }
+.tag-count { margin-left: .2rem; opacity: .6; }
+.post-summary .tag-list { margin-top: .75rem; }
+.post-header .tag-list { margin-top: 1rem; }
+.topics { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.post-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin: 1rem 0 0; color: var(--muted); font-size: .8125rem; }
+.post-end .post-actions { margin: 0 0 1.5rem; }
+.post-actions a, .post-actions button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: none; cursor: pointer; }
+.post-actions a:hover, .post-actions button:hover { color: var(--ink); text-decoration: underline; }
+.post-actions button:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.post-actions [hidden] { display: none; }
+.tag-section { scroll-margin-top: 1rem; }
+.tag-section h2 { margin-top: 2.5rem; }
+.tag-section:target h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.post-content .post-list { margin-bottom: 0; }
+.post-content .post-list > li { margin-top: 0; padding-block: 1rem; font-size: 1rem; }
 .site-footer { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8125rem; }
 @media (max-width: 640px) {
   .shell { width: calc(100% - 2.5rem); }
