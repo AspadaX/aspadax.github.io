@@ -1,0 +1,15 @@
+# "Read in your language" links on each post. Each service opens a new chat
+# with the prompt filled in: the URL-encoded prompt is appended to `url`.
+# {language} is the visitor's browser language in English; without
+# JavaScript, or for English browsers, it is `fallback_language`.
+prompt: "Translate this article into {language}. Keep code, commands and product names unchanged: {url}"
+fallback_language: "my preferred language (ask me which one if unsure)"
+services:
+  - name: Claude
+    url: "https://claude.ai/new?q="
+  - name: ChatGPT
+    url: "https://chatgpt.com/?q="
+  - name: DeepSeek
+    url: "https://chat.deepseek.com/?q="
+  - name: Kimi
+    url: "https://www.kimi.com/_prefill_chat?prefill_prompt="

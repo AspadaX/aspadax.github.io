@@ -6,8 +6,7 @@ description: Write, edit, or publish an article for this Jekyll blog, including 
 # Writing articles for aspadax.github.io
 
 A minimal Jekyll blog served by GitHub Pages (`github-pages` gem, so no custom
-plugins). Dark, monochrome design: one CSS file (`assets/main.css`), system fonts,
-no JavaScript except the opt-in Mermaid loader. Keep it that way: **no new image
+plugins). The look is in the `visual-identity` skill. In posts: **no new image
 files, no new libraries, no build steps.**
 
 ## 1. Create the post
@@ -23,6 +22,8 @@ title: "Concrete Title, Title Case"
 date: "2026-12-02 00:00:00 +0800"
 permalink: "/articles/posts/slug.html"
 description: "One sentence for SEO and social cards: what the post covers and why it matters."
+tags: ["Rust", "AI"]   # reuse existing tags (see /tags/); 2–4 per post
+image: "https://raw.githubusercontent.com/AspadaX/<repo>/main/assets/demo.png"   # link-card image, if the post has one
 mermaid: true   # only if the post contains ```mermaid blocks
 ---
 ```

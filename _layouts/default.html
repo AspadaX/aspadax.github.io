@@ -7,6 +7,7 @@
     <meta name="color-scheme" content="dark">
     {% seo %}
     {% feed_meta %}
+    <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
     <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
   </head>
   <body>
@@ -14,6 +15,8 @@
     <header class="site-header shell">
       <a class="site-title" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} · Home">{{ site.title | escape }}</a>
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="{{ '/tags/' | relative_url }}">Tags</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         <a class="header-github" href="https://github.com/{{ site.github_username | escape }}">GitHub</a>
       </nav>
     </header>
@@ -33,7 +36,6 @@
         {% if site.icp_registration %}
         <a href="https://beian.miit.gov.cn/" lang="zh-CN">{{ site.icp_registration | escape }}</a>
         {% endif %}
-        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
       </nav>
     </footer>
   </body>

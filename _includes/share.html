@@ -1,0 +1,12 @@
+{%- assign post_url = page.url | absolute_url -%}
+{%- assign encoded_url = post_url | url_encode -%}
+{%- assign encoded_title = page.title | url_encode -%}
+<p class="post-actions" data-share data-url="{{ post_url }}" data-title="{{ page.title | escape }}">
+  <span>Share on</span>
+  {%- for target in site.data.share %}
+  {%- assign share_url = target.url | replace: "{url}", encoded_url | replace: "{title}", encoded_title %}
+  <a href="{{ share_url }}" target="_blank" rel="noopener">{{ target.name }}</a>
+  {%- endfor %}
+  <button type="button" data-copy hidden>Copy link</button>
+  <button type="button" data-native-share hidden>More…</button>
+</p>

@@ -1,0 +1,10 @@
+{%- assign translate = site.data.translate -%}
+{%- assign post_url = page.url | absolute_url -%}
+{%- assign prompt = translate.prompt | replace: "{url}", post_url -%}
+{%- assign fallback_prompt = prompt | replace: "{language}", translate.fallback_language | url_encode -%}
+<p class="post-actions" data-translate data-prompt="{{ prompt | escape }}">
+  <span data-translate-label>Read in your language with</span>
+  {%- for service in translate.services %}
+  <a href="{{ service.url }}{{ fallback_prompt }}" data-base="{{ service.url }}" target="_blank" rel="noopener">{{ service.name }}</a>
+  {%- endfor %}
+</p>

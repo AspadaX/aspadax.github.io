@@ -1,8 +1,9 @@
 # aspadax.github.io
 
 Personal Jekyll blog at <https://techlab.fun>. A minimal dark design with a short biography, a compact article list,
-local layouts, system fonts, and one plain CSS file. No theme is needed, and
-JavaScript loads only on posts that opt in to Mermaid diagrams.
+local layouts, system fonts, and one plain CSS file. No theme is needed. Posts
+load one small script for the copy/share buttons and the visitor's language in
+the "Read in your language" links; they work without it.
 
 ## Structure
 
@@ -10,11 +11,13 @@ JavaScript loads only on posts that opt in to Mermaid diagrams.
 _posts/         Published articles
 _drafts/        Unpublished article template
 _layouts/       Shared page shell, homepage, and post layout
-_includes/      Opt-in Mermaid loader
-assets/         main.css
-.opencode/      Agent skill for writing articles (write-article)
+_includes/      Tag chips, share and translate rows, opt-in Mermaid loader
+_data/          Share targets and AI translation services
+assets/         main.css, post.js, favicon.svg
+.opencode/      Agent skills: write-article, visual-identity
 _config.yml     Site settings and post defaults
 index.md        Homepage at /
+tags.html       Articles by tag at /tags/
 404.html        Not-found page
 ```
 
@@ -29,6 +32,7 @@ Add `_posts/YYYY-MM-DD-your-title.md`:
 ```markdown
 ---
 title: "Your post title"
+tags: ["Rust"]
 ---
 
 Your opening paragraph becomes the article preview.
@@ -59,6 +63,14 @@ copy-paste chart templates.
 Start a draft in `_drafts/`, then move it into `_posts/` with a dated filename to
 publish. Draft source remains public in this repository. Future-dated posts
 appear only after a build on or after their publication date.
+
+## Topics, sharing and translation
+
+- `tags` in a post's front matter show as chips on the homepage and the post,
+  and group posts on `/tags/`.
+- `image` sets the link-card picture on X, Reddit and others.
+- Share targets are in `_data/share.yml`; the AI services and prompt behind
+  "Read in your language" are in `_data/translate.yml`.
 
 ## Customize
 
