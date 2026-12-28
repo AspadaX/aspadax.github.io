@@ -50,16 +50,18 @@ Every task treats the issue tracker as disk and the context window as volatile R
 
 ```mermaid
 flowchart TD
-  A["Human states need -> Plan & reuse map"] --> B["Isolated branch & resource lock -> Stub PR -> Build PRs"]
-  B --> C["Deterministic CI checks"]
-  C -->|fail| B
-  C -->|pass| D["Cross-family reviewer"]
-  D -->|findings| B
-  D -->|approve| E{"Protected boundary or oversized diff?"}
-  E -->|No| F["Auto-merge"]
-  E -->|Yes| G["Human review & merge"]
-  F --> H["Declarative deploy & verify -> Lessons & compact"]
-  G --> H
+  A["Human states need"] --> B["Plan & reuse map"]
+  B --> C["Stub PR, then build PRs<br/>(isolated branch & resource lock)"]
+  C --> D["Deterministic CI checks"]
+  D -->|fail| C
+  D -->|pass| E["Cross-family reviewer"]
+  E -->|findings| C
+  E -->|approve| F{"Protected boundary<br/>or oversized diff?"}
+  F -->|No| G["Auto-merge"]
+  F -->|Yes| H["Human review & merge"]
+  G --> I["Declarative deploy & verify"]
+  H --> I
+  I --> J["Record lessons & compact"]
 ```
 
 For tasks that introduce new files or interfaces, the first PR contains only compiling stubs (types and signatures without logic) so the shape is locked before implementation starts. After each merged PR, the session compacts and reloads state from the issue checklist.
@@ -87,7 +89,7 @@ flowchart LR
   E1["Router WAN up<br/>(10d PPPoE session)"] --> C["DeepSeek correlates logs:<br/>not the router"]
   E2["VM boot time unchanged"] --> C
   H --> C
-  C --> F["Switch VM NIC e1000 -> vmxnet3<br/>ship journal · fix log dedupe"]
+  C --> F["Replace e1000 with vmxnet3<br/>ship journal · fix log dedupe"]
 ```
 
 Within minutes, the agent ruled out the router, matched the kernel hang to two earlier unexplained outages, and caught a ring-buffer deduplication bug in my router log collector that had been hiding pre-reboot lines. Switching the virtual NIC fixed the drops permanently — saving a weekend of debugging and an unnecessary hardware purchase.
@@ -112,10 +114,11 @@ Four gaps remain before I can step back further, and the first four phases below
 
 ```mermaid
 flowchart LR
-  P0["Measure<br/>Agent DORA from Git"] --> P4["Trigger: event-driven SRE<br/>shadow -> recommend -> reversible act"]
-  P1["Contain<br/>sandbox runner · Rule of Two"] --> P4
-  P2["Verify harness<br/>Lessons -> replay CI"] --> P4
-  P3["Observe<br/>OTel traces · token/step caps"] --> P4
+  P0["Measure<br/>Agent DORA from Git"] --> S
+  P1["Contain<br/>sandbox runner · Rule of Two"] --> S
+  P2["Verify harness<br/>Lessons in replay CI"] --> S
+  P3["Observe<br/>OTel traces · token/step caps"] --> S
+  S["Event-driven SRE:<br/>shadow mode"] --> R["Recommend"] --> A["Reversible act"]
 ```
 
 - **Measure:** I don't yet generate an automated weekly baseline from Git records for change failure rate, owner touches per PR, review rounds, and cost per merged PR.
