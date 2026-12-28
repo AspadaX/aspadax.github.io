@@ -3,7 +3,7 @@ title: "AgentOps: Freeing Human Attention at Homelab Scale"
 date: "2026-12-28 00:00:00 +0800"
 permalink: "/articles/posts/agentops.html"
 description: "What two months of running coding agents on a $10–$30 monthly budget taught me about guardrails, deterministic gates, and shifting human work from writing code to directing systems."
-tags: ["AI", "AgentOps", "Open Source", "Retrospective"]
+tags: ["AI", "Open Source", "Retrospective"]
 mermaid: true
 ---
 
@@ -13,7 +13,7 @@ Until recently, I wrote all my code by hand. I assumed models couldn't reliably 
 
 ## Why my premise broke
 
-First, viable models got cheap enough to run all day. [OpenCode Go](https://opencode.ai/docs/go/) gave me $100 of DeepSeek Flash usage for $10 a month. Paired with a subsidized $20 ChatGPT Plus plan (plus trying entry tiers of Claude and Gemini, and a local `llama.cpp` model on my GPU for noisy shell errands), my stack cost $30 a month on paper and $10 out of pocket.
+First, viable models got cheap enough to run all day. [OpenCode Go](https://opencode.ai/docs/go/) gave me $100 of DeepSeek Flash usage for $10 a month. Paired with a subsidized $20 ChatGPT Plus plan (plus trying entry tiers of Claude and Gemini, and a local [llama.cpp](https://github.com/ggml-org/llama.cpp) model on my GPU for noisy shell errands), my stack cost $30 a month on paper and $10 out of pocket.
 
 Second, most software engineering does not need frontier intelligence on every turn — it needs constraints and feedback loops. Left unguided, models write non-reusable, overly defensive code that ignores architecture. Once I reviewed their early mistakes and encoded each fix into rules and programs, the output reached open-source quality.
 
@@ -46,7 +46,7 @@ That clicked once I treated **both agents and humans as moving parts, and progra
 
 ## Workflow and guardrails
 
-Every task treats the issue tracker as disk and the context window as volatile RAM. Notice below that I only sit at the entry point and the protected-path merge gate; everything in between loops mechanically until CI and a second model family agree.
+Every task treats the issue tracker as disk and the context window as volatile RAM:
 
 ```mermaid
 flowchart TD
@@ -64,22 +64,22 @@ flowchart TD
   I --> J["Record lessons & compact"]
 ```
 
-For tasks that introduce new files or interfaces, the first PR contains only compiling stubs (types and signatures without logic) so the shape is locked before implementation starts. After each merged PR, the session compacts and reloads state from the issue checklist.
+For tasks that introduce new files or interfaces, the first PR contains only compiling stubs (types and signatures without logic) so the shape is locked before implementation starts.
 
 Each guardrail in that pipeline exists because of a specific failure during these two months:
 
 | Failure mode | Deterministic measure |
 | --- | --- |
 | **Multi-agent resource collisions** (e.g. three agents competing for one GPU) | [otti](https://github.com/OpenBackbone/otti) tracks every host, VM, service, and device in a dependency graph; agents open a change lease before touching shared infra, and conflicting leases fail with `409`. |
-| **Irreversible server drift & credential leaks** | [otti-platform](https://github.com/OpenBackbone/otti-platform) renders all configs from one Git repo (revert to roll back). Secrets live in a read-only Vaultwarden account; `git`/`gh`/`gt` wrappers inject bot identities, block pushes to `main`, and scan committed trees before pushing to public repos. |
-| **Oversized diffs, clones & test cheating** | Fail-closed CI policy (`pr_policy.py`) targets 200–400 changed lines (hard stop >800), rejects deleted tests, blocks new skip/suppression markers (`#[ignore]`, `# noqa`, `eslint-disable`), and catches new duplicate code (`jscpd` + symbol checks). |
+| **Irreversible server drift & credential leaks** | [otti-platform](https://github.com/OpenBackbone/otti-platform) renders all configs from one Git repo (revert to roll back). Secrets live in a read-only [Vaultwarden](https://github.com/dani-garcia/vaultwarden) account; `git`/`gh`/`gt` wrappers inject bot identities, block pushes to `main`, and scan committed trees before pushing to public repos. |
+| **Oversized diffs, clones & test cheating** | Fail-closed CI policy (`pr_policy.py`) targets 200–400 changed lines (hard stop >800), rejects deleted tests, blocks new skip/suppression markers (`#[ignore]`, `# noqa`, `eslint-disable`), and catches new duplicate code ([jscpd](https://github.com/kucherenko/jscpd) + symbol checks). |
 | **Drifting copy-pasted instructions** | `AGENTS.md` stays short and points to on-demand skills; [pudu](https://github.com/OpenBackbone/pudu) parses Markdown and runs a local CPU embedding model (`bge-small-en-v1.5`) to flag duplicated or restated rules. |
 | **Polling loops, dead loops & context bloat** | OpenCode runtime plugins auto-background long/sleeping shell commands (`general-guard`) and catch repeated identical tool calls or unchanged reads on DeepSeek Flash (`deepseek-guard`). Noisy read-only shell sweeps offload to a local `llama.cpp` `errand-runner`; a Docker replay harness benchmarks new models on past reviews before adoption. |
 | **Same-model blind spots & self-rewriting rules** | A different model family reviews every PR head with fresh context before `auto_merge.py` accepts a SHA-bound approval. Any touch to `AGENTS.md`, `SKILL.md`, CI, `.opencode/`, Dockerfiles, lockfiles, or auth forces owner merge. |
 
 ## Operations payoff: the gateway outage
 
-My home network gateway runs in a VM on an old Mac mini behind a modem and an external router. For months, every internet drop recovered when I rebooted the router, so I was close to spending a few hundred dollars replacing it. Handing one outage to DeepSeek with read access to Prometheus, Loki, and kernel logs exposed why rebooting had been misleading me:
+My home network gateway runs in a VM on an old Mac mini behind a modem and an external router. For months, every internet drop recovered when I rebooted the router, so I was close to spending a few hundred dollars replacing it. Handing one outage to DeepSeek with read access to [Prometheus](https://prometheus.io), [Loki](https://grafana.com/oss/loki/), and kernel logs exposed why rebooting had been misleading me:
 
 ```mermaid
 flowchart LR
@@ -92,11 +92,11 @@ flowchart LR
   C --> F["Replace e1000 with vmxnet3<br/>ship journal · fix log dedupe"]
 ```
 
-Within minutes, the agent ruled out the router, matched the kernel hang to two earlier unexplained outages, and caught a ring-buffer deduplication bug in my router log collector that had been hiding pre-reboot lines. Switching the virtual NIC fixed the drops permanently — saving a weekend of debugging and an unnecessary hardware purchase.
+In minutes, the agent showed the router was innocent: the reboot had only been unsticking the VM's hung NIC. That saved a weekend of log-diving and an unnecessary router purchase.
 
 ## Compared to traditional SDLC and big-tech AgentOps
 
-Larger engineering orgs have published their own agentic stacks — Stripe's Minions, Spotify's Honk, Ramp's Inspect, OpenAI's harness engineering, and Anthropic's long-running eval harnesses. Most of their machinery solves org scale, not single-owner scale.
+Larger engineering orgs have published their own agentic stacks — [Stripe's Minions](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents), [Spotify's Honk](https://backstage.spotify.com/how-spotify-built-honk), [Ramp's Inspect](https://ramp.com/blog/introducing-inspect), [OpenAI's harness engineering](https://openai.com/index/harness-engineering/), and [Anthropic's long-running eval harnesses](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). Most of their machinery solves org scale, not single-owner scale.
 
 | Dimension | Traditional SDLC / DevOps | Big-Tech AgentOps | Small-Scale AgentOps (<10 Users) |
 | --- | --- | --- | --- |
@@ -106,7 +106,7 @@ Larger engineering orgs have published their own agentic stacks — Stripe's Min
 | **Infra safety** | Terraform locks & on-call runbooks | SPIFFE identity & multi-tenant RBAC | Dependency-graph leases, declarative GitOps, bot wrappers, read-only Vault |
 | **Learning loop** | Retrospectives & wikis | Continuous OTel trace & eval pipelines | Per-issue `Lessons` promoted into code, rules, or replay cases |
 
-Under ten users, you don't need microVM pools, SPIFFE federation, or multi-tenant policy engines — you need the same four primitives (isolation, deterministic checks, blast-radius locks, and an explicit trust boundary) small enough for one person to own.
+Under ten users, the goal is not to recreate a platform team. It is to keep the same primitives, small enough for one person to own.
 
 ## What still doesn't work yet
 
@@ -122,7 +122,7 @@ flowchart LR
 ```
 
 - **Measure:** I don't yet generate an automated weekly baseline from Git records for change failure rate, owner touches per PR, review rounds, and cost per merged PR.
-- **Contain:** Unattended workers still run on my MacBook instead of an isolated builder container with an outbound allowlist and repo-scoped tokens. Enforcing Meta's Rule of Two — no session with untrusted web access also holds Vault or SSH credentials — still needs hard config boundaries.
+- **Contain:** Unattended workers still need hard isolation — isolated execution with an outbound allowlist and repo-scoped tokens, separate from any session that reads untrusted web content or holds credentials. Enforcing Meta's Rule of Two still needs hard config boundaries, not prose.
 - **Verify the harness:** In a recent session, an agent editing a skill silently dropped a rule, and I missed the omission in the diff. Before agents can safely evolve their own instructions from `Lessons`, playbook PRs must pass an automated replay suite in CI.
 - **Observe & trigger:** Line diffs are a poor way for a human to verify component boundaries, so I want programmatic architecture diffs in CI, OpenTelemetry spans with hard token/step caps, and alert-triggered investigators promoted from shadow mode only after measured accuracy clears a threshold.
 
