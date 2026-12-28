@@ -50,15 +50,15 @@ Every task treats the issue tracker as disk and the context window as volatile R
 
 ```mermaid
 flowchart TD
-  A["Owner need -> Issue (Auto-Plan + Reuse Map)"] --> B["Worktree + otti lease: Stub PR -> Build PRs"]
-  B --> C["CI gate (policy, duplicates, pudu, tests)"]
+  A["Human states need -> Plan & reuse map"] --> B["Isolated branch & resource lock -> Stub PR -> Build PRs"]
+  B --> C["Deterministic CI checks"]
   C -->|fail| B
-  C -->|pass| D["Cross-family reviewer (fresh context)"]
+  C -->|pass| D["Cross-family reviewer"]
   D -->|findings| B
-  D -->|APPROVE at SHA| E{"Protected path or >800 lines?"}
-  E -->|No| F["auto_merge.py"]
-  E -->|Yes| G["Owner merge"]
-  F --> H["Declarative deploy + verify -> Lessons & compact"]
+  D -->|approve| E{"Protected boundary or oversized diff?"}
+  E -->|No| F["Auto-merge"]
+  E -->|Yes| G["Human review & merge"]
+  F --> H["Declarative deploy & verify -> Lessons & compact"]
   G --> H
 ```
 
