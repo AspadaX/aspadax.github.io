@@ -92,7 +92,7 @@ flowchart LR
   C --> F["Replace e1000 with vmxnet3<br/>ship journal · fix log dedupe"]
 ```
 
-In minutes, the agent showed the router was innocent: the reboot had only been unsticking the VM's hung NIC. That saved a weekend of log-diving and an unnecessary router purchase.
+That saved me a weekend of log-diving and an unnecessary router purchase.
 
 ## Compared to traditional SDLC and big-tech AgentOps
 
