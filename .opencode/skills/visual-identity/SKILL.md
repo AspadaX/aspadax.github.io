@@ -32,9 +32,10 @@ The tokens live in `assets/main.css` `:root`. Use the variables, never new color
 - Sizes in use: body `1.0625rem` (posts) / `1rem`; small UI text `.8125rem`; chips `.75rem`.
   Pick one of these before adding a new size.
 - Post text line-height `1.85`; UI text `1.6`.
-- Slide exception: panel titles use the system serif stack (`--serif` in
-  `assets/main.css`, no downloaded font) at weight 400, and panel eyebrows are
-  `.75rem` uppercase muted text. No other size or family is added for slides.
+- Slide exception: panel titles, the intro panel's lead paragraph, and
+  blockquote pull-quotes in the media column use the system serif stack
+  (`--serif` in `assets/main.css`, no downloaded font) at weight 400, and panel
+  eyebrows are `.75rem` uppercase muted text. No other family is added for slides.
 
 ## Layout
 

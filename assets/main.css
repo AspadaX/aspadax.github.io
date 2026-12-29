@@ -86,9 +86,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin-block: 2rem; }
 .topics { padding-block: 1rem; border-bottom: 1px solid var(--line); }
 .post-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin: 1rem 0 0; color: var(--muted); font-size: .8125rem; }
 .post-end .post-actions { margin: 0 0 1.5rem; }
-.post-actions a, .post-actions button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: none; cursor: pointer; }
-.post-actions a:hover, .post-actions button:hover { color: var(--ink); text-decoration: underline; }
-.post-actions button:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.post-actions a, .post-actions button, .present-bar button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: none; cursor: pointer; }
+.post-actions a:hover, .post-actions button:hover, .present-bar button:hover { color: var(--ink); text-decoration: underline; }
+.post-actions button:focus-visible, .present-bar button:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .post-actions [hidden] { display: none; }
 .tag-section { scroll-margin-top: 1rem; }
 .tag-section h2 { margin-top: 2.5rem; }
@@ -103,7 +103,7 @@ body.has-slides .shell { width: min(100% - 3rem, 1120px); }
 body.has-slides .post.reading-width { max-width: none; }
 body.has-slides .post-header { max-width: 760px; }
 .slide-controls { margin: 0 0 1rem; }
-.slide-controls [hidden], .present-bar[hidden] { display: none; }
+.slide-controls[hidden], .present-bar[hidden] { display: none; }
 .slide-counter { color: var(--muted); margin-left: .5rem; }
 .slide-panel {
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
@@ -143,9 +143,6 @@ body.has-slides .post-header { max-width: 760px; }
   padding: .9rem 1rem; border-top: 1px solid var(--line); background: var(--paper);
   font-size: .8125rem; color: var(--muted);
 }
-.present-bar button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
-.present-bar button:hover { text-decoration: underline; }
-.present-bar button:focus-visible, .slide-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 body.is-presenting .site-header, body.is-presenting .site-footer,
 body.is-presenting .post-header, body.is-presenting .slide-controls,
 body.is-presenting .post-end { display: none; }
