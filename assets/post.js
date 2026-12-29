@@ -48,6 +48,7 @@ const INTRO_PANEL_CLASS = "slide-panel-intro";
 const MAX_VISUAL_NODES_PER_PANEL = 2;
 const FULL_TEXT_HASH = "#full-text";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const DIAGRAM_SETTLE_TIMEOUT_MS = 10000;
 const CONTENT_SELECTOR = ".post-content";
 const FULL_TEXT_CLASS = "full-text";
 const FULL_TEXT_SELECTOR = `.${FULL_TEXT_CLASS}`;
@@ -60,7 +61,6 @@ const FULL_TEXT_TOGGLE_SELECTOR = "[data-fulltext-toggle]";
 
 let slidePanels = [];
 let currentPanelIndex = 0;
-let slidesLoaded = false;
 let diagramLayoutObserver = null;
 let slideCounterElement = null;
 let presentCounterElement = null;
@@ -246,10 +246,33 @@ function onSlideScroll() {
   syncSlideCounters();
 }
 
+/** Reports whether every diagram Mermaid owns has rendered its SVG. */
+function areDiagramsSettled() {
+  const diagrams = document.querySelectorAll(".diagram.mermaid");
+  if (diagrams.length === 0) return false;
+  for (const diagram of diagrams) {
+    if (!diagram.querySelector("svg") && !diagram.hasAttribute("data-processed")) return false;
+  }
+  return true;
+}
+
+/** Stops watching diagram renders; they will no longer shift the panels. */
+function disconnectDiagramObserver() {
+  diagramLayoutObserver?.disconnect();
+  diagramLayoutObserver = null;
+}
+
+/** Re-aligns the hash target, then stops watching even if a diagram never settles. */
+function onDiagramSettleTimeout() {
+  if (!diagramLayoutObserver) return;
+  scrollToCurrentHash();
+  disconnectDiagramObserver();
+}
+
 /** Re-aligns the hash target after a diagram render shifts the panels. */
 function onDiagramMutation() {
   scrollToCurrentHash();
-  if (slidesLoaded) diagramLayoutObserver?.disconnect();
+  if (areDiagramsSettled()) disconnectDiagramObserver();
 }
 
 /** Watches for Mermaid renders, which grow panels after the initial scroll. */
@@ -258,6 +281,7 @@ function observeDiagramLayoutShift() {
   if (!content || !content.querySelector("code.language-mermaid")) return;
   diagramLayoutObserver = new MutationObserver(onDiagramMutation);
   diagramLayoutObserver.observe(content, { childList: true, subtree: true });
+  setTimeout(onDiagramSettleTimeout, DIAGRAM_SETTLE_TIMEOUT_MS);
 }
 
 /** Handles Present-mode keys; ordinary scrolling keeps the browser's keys. */
@@ -316,11 +340,9 @@ function onHashChange() {
   if (!isPresenting()) scrollToCurrentHash();
 }
 
-/** Re-aligns the hash target once loading (and diagram renders) settle. */
+/** Re-aligns the hash target on load; diagram renders keep re-aligning until settled. */
 function onSlidesLoad() {
-  slidesLoaded = true;
   scrollToCurrentHash();
-  diagramLayoutObserver?.disconnect();
 }
 
 /** Wires the slide controls, Present bar, keyboard, and hash navigation. */
