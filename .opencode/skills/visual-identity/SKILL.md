@@ -1,6 +1,6 @@
 ---
 name: visual-identity
-description: The visual style of techlab.fun (this Jekyll blog) — palette, type, spacing, components and what never to add. Use before changing any layout, include, CSS, the favicon, or adding a page, link row, button, tag, chart or image to the site.
+description: The visual style of aspadax.github.io (techlab.fun, this Jekyll blog) — palette, type, spacing, components and what never to add. Use when working in aspadax.github.io before changing any layout, include, CSS, the favicon, or adding a page, link row, button, tag, chart or image to the site.
 ---
 
 # Visual identity
