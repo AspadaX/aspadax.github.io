@@ -6,13 +6,13 @@ permalink: "/articles/posts/develop-ai-tool-in-rust.html"
 source_url: "https://techlab.fun/articles/posts/develop-ai-tool-in-rust.html"
 takeaways:
   - label: "What it is"
-    text: "A 2.5MB Rust CLI (you) that turns natural language into shell commands with explanations, multi-round sessions, and command saving."
+    text: "A 2.5MB Rust CLI (you) turning natural language into explained, reusable shell commands."
   - label: "Why build it"
-    text: "Warp required switching terminals and a subscription, while Open Interpreter had slow Python startup and heavy dependencies."
+    text: "Warp needed a new terminal and subscription; Open Interpreter had slow Python startup."
   - label: "Stack"
-    text: "Built on async-openai, clap, tokio, and rustls using structured JSON output for reliable command and explanation parsing."
+    text: "Built on async-openai, clap, tokio, and rustls with JSON mode for structured output."
   - label: "Approach"
-    text: "Adapting argument parsing from uv and chat examples from async-openai cut setup time from days to minutes."
+    text: "Adapting CLI patterns from uv and async-openai examples cut setup from days to minutes."
 ---
 
 I developed a CLI tool called [you](https://github.com/AspadaX/you) — a command-line interface that generates and executes shell scripts from natural language input. This tool addresses a common developer frustration: forgetting terminal commands and having to switch windows to search documentation.

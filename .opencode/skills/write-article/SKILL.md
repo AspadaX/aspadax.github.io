@@ -36,8 +36,9 @@ takeaways:   # 3–4 items rendered in "At a glance" below the header
 ```
 
 - `layout` and `author` come from `_config.yml` defaults; don't repeat them.
-- Every post should include `takeaways` (3–4 short `label` + `text` items) so
-  readers get the thesis, scope, and key results above the fold without clicking.
+- Every post should include `takeaways` (3–4 short `label` + `text` items, ~10–15
+  words each) so readers get the thesis, scope, and key results above the fold
+  on both desktop and mobile without clicking.
 - Keep the `/articles/posts/<slug>.html` permalink scheme; older posts and
   cross-links depend on it. Cross-link other posts by that path.
 - Timezone is `+0800`. Future-dated posts only appear after a build on/after that date.

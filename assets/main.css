@@ -106,6 +106,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin-block: 2rem; }
   .site-nav { gap: 1rem; }
   main { padding-block: 1.5rem 3rem; }
   .home-header { margin-bottom: 2rem; }
+  .post-header { margin-bottom: 1.25rem; }
+  .post-glance { margin-bottom: 1.5rem; padding-block: 1rem; }
+  .post-glance-heading { margin-bottom: .5rem; }
+  .post-glance-list li + li { margin-top: .35rem; }
   .post-list > li { grid-template-columns: minmax(0, 1fr); gap: .4rem; padding-block: 1.25rem; }
   .post-list > li > time { padding-top: 0; }
   .post-content { font-size: 1rem; }
