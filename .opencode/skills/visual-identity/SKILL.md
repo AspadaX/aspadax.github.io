@@ -32,10 +32,8 @@ The tokens live in `assets/main.css` `:root`. Use the variables, never new color
 - Sizes in use: body `1.0625rem` (posts) / `1rem`; small UI text `.8125rem`; chips `.75rem`.
   Pick one of these before adding a new size.
 - Post text line-height `1.85`; UI text `1.6`.
-- Slide exception: panel titles, the intro panel's lead paragraph, and
-  blockquote pull-quotes in the media column use the system serif stack
-  (`--serif` in `assets/main.css`, no downloaded font) at weight 400, and panel
-  eyebrows are `.75rem` uppercase muted text. No other family is added for slides.
+- Slides keep these families and sizes unchanged; panel eyebrows are the
+  existing `.75rem` small UI text.
 
 ## Layout
 
@@ -46,7 +44,7 @@ The tokens live in `assets/main.css` `:root`. Use the variables, never new color
 - Slides are the post view: when `assets/post.js` panelizes a post it adds
   `has-slides` to the body, widening the shell to `1120px` and dropping the
   reading-width cap. Each existing `##` section becomes one `.slide-panel`:
-  visual column (numbered eyebrow, serif title, then the section's own
+  visual column (numbered eyebrow, title, then the section's own
   figures/code/tables/images) beside a text column (first paragraph and list
   as slide copy, the rest as full text). Panels collapse to one column under
   `900px`. Spacing is generous and panels carry no fill, radius, or shadow.
