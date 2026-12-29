@@ -85,9 +85,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin-block: 2rem; }
 .topics { padding-block: 1rem; border-bottom: 1px solid var(--line); }
 .post-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin: 1rem 0 0; color: var(--muted); font-size: .8125rem; }
 .post-end .post-actions { margin: 0 0 1.5rem; }
-.post-actions a, .post-actions button, .present-bar button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: none; cursor: pointer; }
-.post-actions a:hover, .post-actions button:hover, .present-bar button:hover { color: var(--ink); text-decoration: underline; }
-.post-actions button:focus-visible, .present-bar button:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.post-actions a, .post-actions button, .slide-nav button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: none; cursor: pointer; }
+.post-actions a:hover, .post-actions button:hover, .slide-nav button:hover { color: var(--ink); text-decoration: underline; }
+.post-actions button:focus-visible, .slide-nav button:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .post-actions [hidden] { display: none; }
 .tag-section { scroll-margin-top: 1rem; }
 .tag-section h2 { margin-top: 2.5rem; }
@@ -95,71 +95,101 @@ hr { border: 0; border-top: 1px solid var(--line); margin-block: 2rem; }
 .post-content .post-list { margin-bottom: 0; }
 .post-content .post-list > li { margin-top: 0; padding-block: 1rem; font-size: 1rem; }
 .site-footer { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8125rem; }
-/* Slides: the post.js panelizer wraps each existing section in a .slide-panel.
-   Anthropic pacing (whitespace, numbered eyebrows, one idea per panel) inside
-   the dark monochrome VI — same tokens, fonts, and sizes, no new colors. */
-body.has-slides .shell { width: min(100% - 3rem, 1120px); }
-body.has-slides .post.reading-width { max-width: none; }
-body.has-slides .post-header { max-width: 760px; }
-.slide-controls { margin: 0 0 1rem; }
-.slide-controls[hidden], .present-bar[hidden] { display: none; }
-.slide-counter { color: var(--muted); margin-left: .5rem; }
-.slide-panel {
-  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 3.5rem; align-items: start; min-height: 72vh;
-  padding: 4.5rem 0; border-top: 1px solid var(--line);
-  scroll-margin-top: 1rem;
+.slide-controls[hidden], .slide-nav[hidden] { display: none; }
+@media screen {
+/* Slides: post.js wraps each `##` section in place with .slide-section and
+   lets one switch flip between a 16:9 slide stage and the plain article.
+   Slides show the section's own heading, first paragraph or list, and its
+   first visual — same tokens, fonts, and sizes, no new colors. */
+body.is-viewing-slides .shell { width: min(100% - 3rem, 1120px); }
+body.is-viewing-slides .post.reading-width { max-width: none; }
+body.is-viewing-slides .post-header { max-width: 760px; }
+.slide-controls { margin: 0 0 1.5rem; }
+.slide-controls button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; }
+.slide-controls button[aria-pressed="false"] { color: var(--muted); }
+.slide-nav {
+  display: flex; align-items: baseline; justify-content: center; gap: 1.5rem;
+  margin-top: 1rem; color: var(--muted); font-size: .8125rem;
 }
-.slide-visual { position: sticky; top: 2rem; min-width: 0; }
-.slide-panel-intro { grid-template-columns: minmax(0, 760px); justify-content: center; text-align: center; min-height: 56vh; }
-.slide-panel-intro .slide-visual { position: static; }
-.slide-panel-intro .slide-media:empty { display: none; }
-.slide-panel-intro .slide-text { border-left: 0; padding-left: 0; }
-
-.slide-eyebrow { font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 1rem; }
-.slide-eyebrow a { color: var(--muted); text-decoration: none; }
-.slide-eyebrow a:hover { color: var(--ink); text-decoration: underline; }
-.slide-panel h2 { margin: 0 0 2rem; }
-.slide-media { display: grid; gap: 1.5rem; max-height: calc(100vh - 15rem); overflow-y: auto; padding-right: .25rem; }
-.slide-media > * { margin: 0; max-width: 100%; }
-.slide-media figure, .slide-media .diagram { text-align: center; }
-.slide-media img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
-.slide-media pre, .slide-media table { margin: 0; }
-.slide-text { border-left: 1px solid var(--line); padding-left: 3.5rem; min-width: 0; font-size: 1.0625rem; line-height: 1.85; overflow-wrap: anywhere; }
-.slide-copy > :first-child { margin-top: 0; }
-.slide-copy > :last-child, .full-text > :last-child { margin-bottom: 0; }
-.full-text { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.5rem; }
-.full-text[hidden] { display: none; }
-.full-text-label { font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
-.present-bar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
-  display: flex; align-items: baseline; justify-content: center; gap: 2rem;
-  padding: .9rem 1rem; border-top: 1px solid var(--line); background: var(--paper);
-  font-size: .8125rem; color: var(--muted);
+.slide-nav button:disabled { color: var(--muted); cursor: default; text-decoration: none; }
+body.is-viewing-slides .post-content {
+  --slide-padding: clamp(2rem, 5vw, 4rem);
+  position: relative; aspect-ratio: 16 / 9;
+  container-type: size;
+  border: 1px solid var(--line); overflow: hidden;
 }
-body.is-presenting .site-header, body.is-presenting .site-footer,
-body.is-presenting .post-header, body.is-presenting .slide-controls,
-body.is-presenting .post-end { display: none; }
-body.is-presenting main { padding-bottom: 5rem; }
-body.is-presenting .slide-panel { display: none; }
-body.is-presenting .slide-panel.is-active { display: grid; animation: panel-in .35s ease both; }
-body.is-presenting .slide-media { max-height: none; overflow-y: visible; }
-@keyframes panel-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  body.is-presenting .slide-panel.is-active { animation: none; }
+body.is-viewing-slides .slide-section {
+  position: absolute; inset: 0; overflow-y: auto;
+  padding: var(--slide-padding);
+  display: flow-root; visibility: hidden; pointer-events: none;
+}
+body.is-viewing-slides .slide-section.is-active { visibility: visible; pointer-events: auto; }
+body.is-viewing-slides .slide-section > h2 { margin: 0 0 1.5rem; }
+/* Keep hidden extras out of the flow but laid out with a width, so Mermaid
+   diagrams inside them still measure and render for the Article view. */
+body.is-viewing-slides .slide-extra {
+  position: absolute; top: 0; left: 0; right: 0;
+  visibility: hidden; height: 0; max-height: 0; overflow: hidden;
+  margin: 0; padding: 0; border: 0;
+}
+body.is-viewing-slides .slide-section-has-visual {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr; column-gap: 3rem; align-content: start;
+}
+body.is-viewing-slides .slide-section-has-visual > h2 {
+  grid-column: 2; grid-row: 1; min-width: 0;
+}
+body.is-viewing-slides .slide-section-has-visual > .slide-visual {
+  grid-column: 1; grid-row: 1 / -1; align-self: start;
+  min-width: 0; max-width: 100%; margin: 0;
+  max-height: calc(100cqh - 2 * var(--slide-padding));
+  overflow-y: auto;
+}
+body.is-viewing-slides .slide-section-has-visual > p.slide-copy {
+  grid-column: 2; grid-row: 2; min-width: 0;
+}
+body.is-viewing-slides .slide-section-has-visual > ul.slide-copy,
+body.is-viewing-slides .slide-section-has-visual > ol.slide-copy {
+  grid-column: 2; grid-row: 3; min-width: 0;
+}
+body.is-viewing-slides .slide-visual > :first-child { margin-top: 0; }
+body.is-viewing-slides .slide-visual > :last-child { margin-bottom: 0; }
+body.is-viewing-slides .slide-visual pre,
+body.is-viewing-slides .slide-visual table { margin: 0; }
+body.is-viewing-slides .slide-section-no-visual {
+  display: flex; flex-direction: column; justify-content: safe center;
+}
+body.is-viewing-slides .slide-section-no-visual > h2,
+body.is-viewing-slides .slide-section-no-visual > .slide-copy {
+  max-width: 760px; margin: 0 auto 1.5rem;
 }
 @media (max-width: 900px) {
-  .slide-panel { grid-template-columns: minmax(0, 1fr); gap: 2rem; min-height: 0; padding: 3rem 0; }
-  .slide-visual { position: static; }
-  .slide-media { max-height: none; overflow-y: visible; }
-  .slide-text { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 2rem; }
+  body.is-viewing-slides .post-content {
+    --slide-padding: 1.5rem;
+    container-type: normal;
+    aspect-ratio: auto; overflow: visible;
+  }
+  body.is-viewing-slides .slide-section {
+    position: absolute; inset: auto; top: 0; left: 0; right: 0;
+    height: 0; padding: 0; display: block; overflow: hidden;
+  }
+  body.is-viewing-slides .slide-section.is-active {
+    position: relative; inset: auto; height: auto;
+    padding: var(--slide-padding); overflow: visible;
+  }
+  body.is-viewing-slides .slide-section > h2,
+  body.is-viewing-slides .slide-copy,
+  body.is-viewing-slides .slide-section-no-visual > h2,
+  body.is-viewing-slides .slide-section-no-visual > .slide-copy {
+    max-width: none; margin: 0 0 1.25rem;
+  }
+  body.is-viewing-slides .slide-section-has-visual > .slide-visual {
+    margin: 0 0 1.25rem; max-height: none; overflow-y: visible;
+  }
+}
 }
 @media print {
-  .slide-controls, .present-bar { display: none; }
-  body.is-presenting .slide-panel { display: grid; }
-  .slide-panel { min-height: 0; }
-  .slide-visual { position: static; }
-  .full-text[hidden] { display: block; }
+  .slide-controls, .slide-nav { display: none; }
 }
 @media (max-width: 640px) {
   .shell { width: calc(100% - 2.5rem); }
