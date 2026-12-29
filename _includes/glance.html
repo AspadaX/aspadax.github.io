@@ -1,0 +1,10 @@
+{% if page.takeaways and page.takeaways.size > 0 %}
+<aside class="post-glance" aria-labelledby="glance-heading">
+  <h2 id="glance-heading" class="post-glance-heading">At a glance</h2>
+  <ul class="post-glance-list">
+    {% for item in page.takeaways %}
+    <li>{% if item.label %}<strong>{{ item.label | escape }}.</strong> {% endif %}{{ item.text | escape }}</li>
+    {% endfor %}
+  </ul>
+</aside>
+{% endif %}

@@ -4,6 +4,15 @@ date: "2025-07-16 00:00:00 +0800"
 tags: ["Rust", "Macros", "AI"]
 permalink: "/articles/posts/learning-rust-macros.html"
 source_url: "https://techlab.fun/articles/posts/learning-rust-macros.html"
+takeaways:
+  - label: "Problem"
+    text: "Removing repetitive prompt and struct-extraction boilerplate in secretary with a derive macro."
+  - label: "Mental model"
+    text: "Procedural macros treat Rust code as data, transforming a TokenStream at compile time."
+  - label: "Core pieces"
+    text: "TokenStream, quote! code generation with repetition/interpolation, and syn AST parsing."
+  - label: "Example"
+    text: "Auto-implements Default from parsed struct fields, learned iteratively with AI and docs."
 ---
 
 Not just procedural macros, but macros in general, has been a difficult topic for me since my first hands-on experience with Rust. I never understood why they needed such complex syntax and abstraction layers. My perspective didn't change until I started trying to improve my crate's ergonomics.

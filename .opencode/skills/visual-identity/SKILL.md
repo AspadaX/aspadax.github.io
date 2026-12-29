@@ -32,7 +32,6 @@ The tokens live in `assets/main.css` `:root`. Use the variables, never new color
 - Sizes in use: body `1.0625rem` (posts) / `1rem`; small UI text `.8125rem`; chips `.75rem`.
   Pick one of these before adding a new size.
 - Post text line-height `1.85`; UI text `1.6`.
-- Slides keep these families and sizes unchanged.
 
 ## Layout
 
@@ -40,14 +39,6 @@ The tokens live in `assets/main.css` `:root`. Use the variables, never new color
 - Under `640px`: shell gutters `1.25rem` each side, lists collapse to one column, rows wrap.
 - Sections are separated by a `1px solid var(--line)` rule and whitespace, never by boxes or cards.
 - No border radius anywhere.
-- Slides are the default post view: when `assets/post.js` wraps a post's
-  sections it adds `is-viewing-slides` to the body, widening the shell to
-  `1120px` and dropping the reading-width cap. The content becomes a framed
-  `16:9` stage showing one `.slide-section` at a time: heading, first paragraph
-  or list, and the first visual (capped to the stage height, scrolling inside if
-  taller). The rest of the article stays hidden until Article view. Under
-  `900px` the stage is no longer fixed-ratio; the active slide flows
-  single-column. Slides carry no fill, radius, or shadow.
 
 ## Components
 
@@ -58,9 +49,7 @@ The tokens live in `assets/main.css` `:root`. Use the variables, never new color
 | Tag chip | `.tag` in `.tag-list` | `1px` `--line` border, `--muted` text, no fill; hover lightens border and text |
 | Action row | `.post-actions` | Muted label, then `--ink` links/buttons as plain text, wrapping |
 | Back link | `.back-link` | Muted, underlined |
-| Slide controls | `.slide-controls` | Action row before the content: `Slides · Article` plain-text switch; the active view is `--ink` and underlined, the other muted. Starts `hidden`; JS unhides it. Every load starts in Slides; `#article` opens Article |
-| Slide stage | `.post-content` | Framed `16:9` stage in Slides view showing the active `.slide-section`; inactive slides stay laid out off-view so Mermaid diagrams render for Article view |
-| Slide navigation | `.slide-nav` | Centered under the stage: `←` `n / total` `→` as plain-text buttons with a muted counter; the ends are disabled |
+| At a glance | `.post-glance` | Rule-bounded (`--line` top and bottom) summary under `.post-header` from `takeaways` front matter: `.8125rem` muted label + `1rem` list with bold lead-ins; no fill, box, or JS |
 
 - Buttons look like links: no background, no border, inherited font.
 - Show a control that needs JavaScript with `hidden` and unhide it from the script,
@@ -75,10 +64,6 @@ The tokens live in `assets/main.css` `:root`. Use the variables, never new color
   project's own repo, and that image doubles as the post's `image:` (link card).
 - New CSS files or frameworks; extend `assets/main.css`.
 - JavaScript beyond `assets/post.js` (posts) and the Mermaid loader.
-- Slide-only copy or visuals: slides reuse the article's own words and figures
-  in place (never cloned, so ids stay unique). A slide shows the heading, the
-  first paragraph and first list, and one visual; the rest belongs to Article
-  view.
 
 ## Favicon
 
@@ -88,7 +73,5 @@ The tokens live in `assets/main.css` `:root`. Use the variables, never new color
 
 Build, then look at the home page, a post and `/tags/` at desktop width and at a
 `390px` mobile viewport. Headless Chrome can't go below about 500px wide; use
-device emulation instead. For posts, also check the Slides stage (buttons and
-arrow keys), the Slides | Article switch in both states, `#article`, a section
-anchor that opens Article, and the no-JavaScript article (it must read exactly
-as before).
+device emulation instead. For posts, confirm the `At a glance` summary fits
+cleanly above the fold and the page reads intact without JavaScript.
