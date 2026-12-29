@@ -8,6 +8,9 @@
     const block = code.closest("div.language-mermaid") || code.closest("pre") || code;
     const diagram = document.createElement("div");
     diagram.className = "diagram mermaid";
+    // Keep slide classes post.js put on the code block so the diagram stays in
+    // the slide layout after the block is replaced.
+    for (const className of block.classList) diagram.classList.add(className);
     diagram.textContent = code.textContent;
     block.replaceWith(diagram);
     nodes.push(diagram);
