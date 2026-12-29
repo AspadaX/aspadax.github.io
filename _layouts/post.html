@@ -12,17 +12,8 @@ layout: default
     {% include tags.html tags=page.tags %}
     {% include translate.html %}
   </header>
-  <div class="post-actions slide-controls" data-slide-controls hidden>
-    <button type="button" data-view-slides aria-pressed="true">Slides</button>
-    <span aria-hidden="true">·</span>
-    <button type="button" data-view-article aria-pressed="false">Article</button>
-  </div>
-  <div class="post-content e-content" id="article" itemprop="articleBody">{{ content }}</div>
-  <nav class="slide-nav" data-slide-nav aria-label="Slides" hidden>
-    <button type="button" data-slide-prev aria-label="Previous slide">←</button>
-    <span data-slide-counter aria-live="polite"></span>
-    <button type="button" data-slide-next aria-label="Next slide">→</button>
-  </nav>
+  {% include glance.html %}
+  <div class="post-content e-content" itemprop="articleBody">{{ content }}</div>
   <footer class="post-end">
     {% include share.html %}
     <a class="back-link" href="{{ '/' | relative_url }}#articles">Back to all articles</a>

@@ -6,6 +6,15 @@ description: "Why I'm sunsetting OpenNote after a year, and what building a note
 tags: ["Rust", "Open Source", "Retrospective"]
 image: "https://raw.githubusercontent.com/opennote-org/opennote/main/assets/demo.png"
 mermaid: true
+takeaways:
+  - label: "Outcome"
+    text: "Archiving OpenNote after 11 months, 664 commits, 10 releases, and ~76,000 lines of Rust; the MIT-licensed code stays public."
+  - label: "Why it stalled"
+    text: "A minimal local-first note app with search and MCP couldn't beat Obsidian, SiYuan, and AI tools on a narrow feature bet."
+  - label: "What I'd do instead"
+    text: "Ship focused MCP servers, plugins, or search utilities for existing tools instead of building a full editor and sync stack."
+  - label: "Lessons"
+    text: "Reuse working code before writing from scratch, pick problems you can evaluate directly, and refactor before extending unfamiliar modules."
 ---
 
 I made the first commit to OpenNote on December 21, 2025. Eleven months, 664 commits, 10 releases and about 76,000 lines of Rust later, I'm sunsetting it.
