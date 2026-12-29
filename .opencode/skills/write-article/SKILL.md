@@ -1,6 +1,6 @@
 ---
 name: write-article
-description: Write, edit, or publish an article for this Jekyll blog, including adding diagrams and charts without image assets. Use when creating a post in _posts/ or _drafts/, revising an existing article, or embedding a flowchart, sequence diagram, architecture sketch, benchmark chart, or any other graph in a post.
+description: Write, edit, or publish an article for aspadax.github.io (this Jekyll blog), including adding diagrams and charts without image assets. Use when working in aspadax.github.io to create a post in _posts/ or _drafts/, revise an existing article, or embed a flowchart, sequence diagram, architecture sketch, benchmark chart, or any other graph in a post.
 ---
 
 # Writing articles for aspadax.github.io
