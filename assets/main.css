@@ -141,7 +141,7 @@ body.is-viewing-slides .slide-section-has-visual > h2 {
 }
 body.is-viewing-slides .slide-section-has-visual > .slide-visual {
   grid-column: 1; grid-row: 1 / -1; align-self: start;
-  min-width: 0; max-width: 100%;
+  min-width: 0; max-width: 100%; margin: 0;
   max-height: calc(100cqh - 2 * var(--slide-padding));
   overflow-y: auto;
 }
@@ -178,8 +178,12 @@ body.is-viewing-slides .slide-section-no-visual > .slide-copy {
     padding: var(--slide-padding); overflow: visible;
   }
   body.is-viewing-slides .slide-section > h2,
-  body.is-viewing-slides .slide-copy { max-width: none; margin: 0 0 1.25rem; }
-  body.is-viewing-slides .slide-visual {
+  body.is-viewing-slides .slide-copy,
+  body.is-viewing-slides .slide-section-no-visual > h2,
+  body.is-viewing-slides .slide-section-no-visual > .slide-copy {
+    max-width: none; margin: 0 0 1.25rem;
+  }
+  body.is-viewing-slides .slide-section-has-visual > .slide-visual {
     margin: 0 0 1.25rem; max-height: none; overflow-y: visible;
   }
 }

@@ -60,6 +60,8 @@ const SLIDE_NEXT_SELECTOR = "[data-slide-next]";
 const SLIDE_COUNTER_SELECTOR = "[data-slide-counter]";
 const VISUAL_NODE_SELECTOR = "figure, pre, table, img, blockquote, .diagram, .language-mermaid";
 const VISUAL_DESCENDANT_SELECTOR = "pre, img, code.language-mermaid";
+const SLIDE_VISUAL_SELECTOR = `.${SLIDE_VISUAL_CLASS}`;
+const HORIZONTAL_SCROLL_TARGET_SELECTOR = `pre, table, ${SLIDE_VISUAL_SELECTOR}`;
 
 let slideSections = [];
 let activeSlideIndex = 0;
@@ -195,11 +197,18 @@ function onNextSlideClicked() {
   showSlide(activeSlideIndex + 1);
 }
 
+/** Reports whether the focused element needs horizontal arrow-key scrolling. */
+function isHorizontalScrollTarget(target) {
+  const element = target instanceof Element ? target.closest(HORIZONTAL_SCROLL_TARGET_SELECTOR) : null;
+  return Boolean(element && element.scrollWidth > element.clientWidth);
+}
+
 /** Steps slides with the arrow keys while the Slides view is open. */
 function onDocumentKeyDown(event) {
   if (!document.body.classList.contains(SLIDES_VIEW_CLASS)) return;
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.target.closest?.("input, textarea, select, [contenteditable]")) return;
+  if (isHorizontalScrollTarget(event.target)) return;
   switch (event.key) {
     case "ArrowLeft":
       showSlide(activeSlideIndex - 1);
